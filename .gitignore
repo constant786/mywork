@@ -1,0 +1,57 @@
+# Gradle
+.gradle/
+build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+gradlew
+gradlew.bat
+
+# Local configuration
+local.properties
+*.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Signing
+*.keystore
+*.jks
+*.key
+keystore.properties
+signing.properties
+
+# Test outputs
+*/test-results/
+*/androidTest-results/
+coverage.ec
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+.externalNativeBuild/
+captures/
+
+# Room
+*.db
+*.db-journal
+*.sqlite
+
+# ML Kit (cached models)
+mlkit/

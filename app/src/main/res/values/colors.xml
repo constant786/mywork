@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background colours for the photo sheet -->
+    <color name="bg_light_blue">#BFDFFF</color>
+    <color name="bg_white">#FFFFFF</color>
+    <color name="bg_light_grey">#E6E6E6</color>
+
+    <!-- UI colours -->
+    <color name="primary">#1976D2</color>
+    <color name="primary_variant">#1565C0</color>
+    <color name="secondary">#03DAC6</color>
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="error">#B00020</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_secondary">#000000</color>
+    <color name="on_background">#000000</color>
+    <color name="on_surface">#000000</color>
+    <color name="on_error">#FFFFFF</color>
+
+    <!-- Selection indicator -->
+    <color name="selection_ring">#1976D2</color>
+    <color name="overlay_scrim">#80000000</color>
+</resources>
