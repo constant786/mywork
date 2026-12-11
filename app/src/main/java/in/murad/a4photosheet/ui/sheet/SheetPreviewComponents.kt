@@ -1,4 +1,4 @@
-package in.murad.a4photosheet.ui.sheet
+package `in`.murad.a4photosheet.ui.sheet
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,8 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import in.murad.a4photosheet.R
-import in.murad.a4photosheet.sheet.SheetGeometry
+import `in`.murad.a4photosheet.R
+import `in`.murad.a4photosheet.sheet.SheetGeometry
 
 @Composable
 fun CapacityInfo(

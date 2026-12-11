@@ -1,9 +1,9 @@
-package in.murad.a4photosheet
+package `in`.murad.a4photosheet
 
 import android.app.Application
-import in.murad.a4photosheet.portrait.MlKitPortraitSegmenter
-import in.murad.a4photosheet.portrait.PortraitProcessor
-import in.murad.a4photosheet.portrait.PortraitSegmenter
+import `in`.murad.a4photosheet.portrait.MlKitPortraitSegmenter
+import `in`.murad.a4photosheet.portrait.PortraitProcessor
+import `in`.murad.a4photosheet.portrait.PortraitSegmenter
 
 class A4PhotoSheetApplication : Application() {
 

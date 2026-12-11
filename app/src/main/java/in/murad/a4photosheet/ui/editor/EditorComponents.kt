@@ -1,4 +1,4 @@
-package in.murad.a4photosheet.ui.editor
+package `in`.murad.a4photosheet.ui.editor
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
@@ -29,10 +29,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import in.murad.a4photosheet.R
-import in.murad.a4photosheet.presets.BackgroundColor as PresetBackgroundColor
-import in.murad.a4photosheet.presets.SheetLayout
-import in.murad.a4photosheet.ui.editor.EditorState
+import `in`.murad.a4photosheet.R
+import `in`.murad.a4photosheet.presets.BackgroundColor as PresetBackgroundColor
+import `in`.murad.a4photosheet.presets.SheetLayout
+import `in`.murad.a4photosheet.ui.editor.EditorState
 
 @Composable
 fun BeforeAfterView(beforeBitmap: Bitmap, afterBitmap: Bitmap) {

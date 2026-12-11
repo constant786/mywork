@@ -1,4 +1,4 @@
-package in.murad.a4photosheet
+package `in`.murad.a4photosheet
 
 import android.app.Activity
 import android.content.Intent
@@ -9,12 +9,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import in.murad.a4photosheet.presets.LayoutPreset
-import in.murad.a4photosheet.presets.PresetViewModel
-import in.murad.a4photosheet.ui.editor.EditorScreen
-import in.murad.a4photosheet.ui.editor.EditorViewModel
-import in.murad.a4photosheet.ui.sheet.SheetPreviewScreen
-import in.murad.a4photosheet.ui.sheet.SheetPreviewViewModel
+import `in`.murad.a4photosheet.presets.LayoutPreset
+import `in`.murad.a4photosheet.presets.PresetViewModel
+import `in`.murad.a4photosheet.ui.editor.EditorScreen
+import `in`.murad.a4photosheet.ui.editor.EditorViewModel
+import `in`.murad.a4photosheet.ui.sheet.SheetPreviewScreen
+import `in`.murad.a4photosheet.ui.sheet.SheetPreviewViewModel
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -74,12 +74,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun handleEditorEvent(event: in.murad.a4photosheet.ui.editor.EditorEvent) {
+    private fun handleEditorEvent(event: `in`.murad.a4photosheet.ui.editor.EditorEvent) {
         when (event) {
-            is in.murad.a4photosheet.ui.editor.EditorEvent.NavigateToPreview -> {
+            is `in`.murad.a4photosheet.ui.editor.EditorEvent.NavigateToPreview -> {
                 // Get the composed bitmap from editor state
                 val editorState = editorViewModel.state.value
-                if (editorState is in.murad.a4photosheet.ui.editor.EditorState.Ready) {
+                if (editorState is `in`.murad.a4photosheet.ui.editor.EditorState.Ready) {
                     previewViewModel.initialize(
                         composedBitmap = editorState.composite,
                         mask = editorState.mask,
@@ -89,22 +89,22 @@ class MainActivity : ComponentActivity() {
                     currentScreen = Screen.PREVIEW
                 }
             }
-            is in.murad.a4photosheet.ui.editor.EditorEvent.ShowError -> {
+            is `in`.murad.a4photosheet.ui.editor.EditorEvent.ShowError -> {
                 // Show toast
             }
-            is in.murad.a4photosheet.ui.editor.EditorEvent.SegmentationFailed -> {
+            is `in`.murad.a4photosheet.ui.editor.EditorEvent.SegmentationFailed -> {
                 // State already shows error with recovery options
             }
         }
         editorViewModel.event.value = null // Consume
     }
 
-    private fun handlePreviewEvent(event: in.murad.a4photosheet.ui.sheet.SheetPreviewEvent) {
+    private fun handlePreviewEvent(event: `in`.murad.a4photosheet.ui.sheet.SheetPreviewEvent) {
         when (event) {
-            is in.murad.a4photosheet.ui.sheet.SheetPreviewEvent.NavigateBack -> {
+            is `in`.murad.a4photosheet.ui.sheet.SheetPreviewEvent.NavigateBack -> {
                 currentScreen = Screen.EDITOR
             }
-            is in.murad.a4photosheet.ui.sheet.SheetPreviewEvent.ShowToast -> {
+            is `in`.murad.a4photosheet.ui.sheet.SheetPreviewEvent.ShowToast -> {
                 // Show toast
             }
         }
@@ -135,7 +135,7 @@ class MainActivity : ComponentActivity() {
                     app, app.getPortraitProcessor(), app.getSegmenter()
                 ) as T
                 SheetPreviewViewModel::class.java -> SheetPreviewViewModel(
-                    app, in.murad.a4photosheet.export.PdfExporter(app), app.getPortraitProcessor()
+                    app, `in`.murad.a4photosheet.export.PdfExporter(app), app.getPortraitProcessor()
                 ) as T
                 PresetViewModel::class.java -> PresetViewModel(app) as T
                 else -> throw IllegalArgumentException("Unknown ViewModel class")

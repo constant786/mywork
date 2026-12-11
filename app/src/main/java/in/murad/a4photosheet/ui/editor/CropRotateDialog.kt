@@ -1,4 +1,4 @@
-package in.murad.a4photosheet.ui.editor
+package `in`.murad.a4photosheet.ui.editor
 
 import android.graphics.Bitmap
 import android.graphics.Matrix
@@ -34,9 +34,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import in.murad.a4photosheet.R
-import in.murad.a4photosheet.presets.PhotoSize
-import in.murad.a4photosheet.presets.SheetLayout
+import `in`.murad.a4photosheet.R
+import `in`.murad.a4photosheet.presets.PhotoSize
+import `in`.murad.a4photosheet.presets.SheetLayout
 
 @Composable
 fun CropRotateDialog(
