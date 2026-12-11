@@ -58,7 +58,7 @@ class SheetGeometryTest {
     }
 
     @Test
-    fun `50.8mm square has sides of 144 PDF points`() {
+    fun `two inch square has sides of 144 PDF points`() {
         val points = SheetGeometry.mmToPoints(50.8)
         assertThat(points).isCloseTo(144.0, org.assertj.core.data.Offset.offset(0.01))
     }
