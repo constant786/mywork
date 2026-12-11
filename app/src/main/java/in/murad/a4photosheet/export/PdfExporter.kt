@@ -112,7 +112,8 @@ class PdfExporter(private val context: Context) {
             android.graphics.RectF(0f, top, srcWidth, top + srcHeight)
         }
 
-        canvas.drawBitmap(tileBitmap, srcRect, destRect, null)
+        val source = android.graphics.Rect(srcRect.left.toInt(), srcRect.top.toInt(), srcRect.right.toInt(), srcRect.bottom.toInt())
+        canvas.drawBitmap(tileBitmap, source, destRect, null)
     }
 
     /**
@@ -154,7 +155,7 @@ class PdfExporter(private val context: Context) {
         // Draw horizontal cut marks (between rows)
         for (row in 0 until capacity.rows - 1) {
             val y = marginTopPoints + (row + 1) * (photoHPoints + gapVPoints.toFloat()) - gapVPoints.toFloat() / 2
-            val markLength = SheetGeometry.mmToPoints(3).toFloat() // 3mm marks
+            val markLength = SheetGeometry.mmToPoints(3.0).toFloat() // 3mm marks
             
             // Left margin mark
             canvas.drawLine(0f, y, marginLeftPoints - markLength, y, paint)
@@ -169,7 +170,7 @@ class PdfExporter(private val context: Context) {
         // Draw vertical cut marks (between columns)
         for (col in 0 until capacity.columns - 1) {
             val x = marginLeftPoints + (col + 1) * (photoWPoints + gapHPoints.toFloat()) - gapHPoints.toFloat() / 2
-            val markLength = SheetGeometry.mmToPoints(3).toFloat()
+            val markLength = SheetGeometry.mmToPoints(3.0).toFloat()
             
             // Top margin mark
             canvas.drawLine(x, 0f, x, marginTopPoints - markLength, paint)
@@ -194,7 +195,7 @@ class PdfExporter(private val context: Context) {
             }
         }
 
-        val uri = contentResolver.insert(MediaStore.Documents.EXTERNAL_CONTENT_URI, contentValues)
+        val uri = contentResolver.insert(MediaStore.Files.getContentUri("external"), contentValues)
             ?: throw IOException("Failed to create MediaStore entry")
 
         val outputStream: OutputStream = contentResolver.openOutputStream(uri)

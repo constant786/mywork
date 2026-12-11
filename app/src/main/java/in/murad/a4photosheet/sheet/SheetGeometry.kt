@@ -231,7 +231,7 @@ object SheetGeometry {
             capacity = capacity,
             pageCount = pageCount,
             totalPhotos = quantity,
-            positions = positions,
+            positions = positions.take(quantity),
             paperSize = getPaperSize(layout.paperOrientation),
             margins = margins,
             gaps = gaps

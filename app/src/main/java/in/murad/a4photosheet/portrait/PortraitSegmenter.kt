@@ -2,7 +2,8 @@ package `in`.murad.a4photosheet.portrait
 
 import android.content.Context
 import android.graphics.Bitmap
-import com.google.mlkit.vision.segmentation.selfie.SelfieSegmentation
+import kotlinx.coroutines.tasks.await
+import com.google.mlkit.vision.segmentation.Segmentation
 import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
 import com.google.mlkit.vision.common.InputImage
 import kotlinx.coroutines.Dispatchers
@@ -27,12 +28,12 @@ interface PortraitSegmenter {
  * Uses SINGLE_IMAGE_MODE as specified for static photos.
  */
 class MlKitPortraitSegmenter private constructor(
-    private val segmenter: com.google.mlkit.vision.segmentation.selfie.SelfieSegmenter
+    private val segmenter: com.google.mlkit.vision.segmentation.Segmenter
 ) : PortraitSegmenter {
 
     override suspend fun segment(bitmap: Bitmap): Bitmap = withContext(Dispatchers.Default) {
         val inputImage = InputImage.fromBitmap(bitmap, 0)
-        val mask = segmenter.process(inputImage)
+        val mask = segmenter.process(inputImage).await()
 
         // ML Kit returns a mask at a fixed size (typically 256x256 or similar).
         // We need to scale it to match the input bitmap dimensions.
@@ -89,9 +90,9 @@ class MlKitPortraitSegmenter private constructor(
         @Suppress("UNUSED_PARAMETER")
         fun create(context: Context): MlKitPortraitSegmenter {
             val options = SelfieSegmenterOptions.Builder()
-                .setMode(SelfieSegmenterOptions.MODE_SINGLE_IMAGE)
+                .setMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
                 .build()
-            val segmenter = SelfieSegmentation.getClient(options)
+            val segmenter = Segmentation.getClient(options)
             return MlKitPortraitSegmenter(segmenter)
         }
     }

@@ -57,6 +57,8 @@ class EditorViewModel(
     private val _state = MutableLiveData<EditorState>()
     val state: LiveData<EditorState> = _state
 
+    fun consumeEvent() { _event.value = null }
+
     private val _event = MutableLiveData<EditorEvent>()
     val event: LiveData<EditorEvent> = _event
 
@@ -107,7 +109,7 @@ class EditorViewModel(
                 // Default layout
                 val layout = SheetLayout(
                     photoSize = PhotoSize.SIZE_35x45,
-                    paperOrientation = LayoutPreset.PaperOrientation.PORTRAIT
+                    paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT
                 )
 
                 _state.postValue(EditorState.Ready(
@@ -205,7 +207,7 @@ class EditorViewModel(
                 currentState.sourceImage.bitmap.width,
                 currentState.sourceImage.bitmap.height,
                 Bitmap.Config.ALPHA_8
-            ).apply { eraseColor(0xFFFFFFFF) }
+            ).apply { eraseColor(0xFFFFFFFF.toInt()) }
             
             currentState.mask.recycle()
             val newComposite = portraitProcessor.composite(

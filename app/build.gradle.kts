@@ -45,9 +45,6 @@ android {
         freeCompilerArgs += listOf("-Xopt-in=kotlin.RequiresOptIn")
     }
 
-    composeOptions {
-        kotlinCompilerExtensionVersion = "2.1.0"
-    }
 
     packagingOptions {
         resources {
@@ -71,6 +68,10 @@ dependencies {
     val composeBom = platform(libs.compose.bom)
 
     implementation(composeBom)
+    implementation("androidx.compose.runtime:runtime-livedata")
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
+    testImplementation("org.robolectric:robolectric:4.14.1")
     implementation(libs.core.ktx)
     implementation(libs.activity.ktx)
     implementation(libs.activity.compose)

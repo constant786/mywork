@@ -33,7 +33,7 @@ data class LayoutPreset(
     val quantityMode: QuantityMode = QuantityMode.FILL_ONE_SHEET,
     val specificQuantity: Int = 30,
     val createdAt: Long = System.currentTimeMillis()
-) : Parcelable {
+) {
 
     enum class QuantityMode {
         FILL_ONE_SHEET,
@@ -80,6 +80,15 @@ data class SheetLayout(
     val quantityMode: LayoutPreset.QuantityMode = LayoutPreset.QuantityMode.FILL_ONE_SHEET,
     val specificQuantity: Int = 30
 ) {
+    init {
+        require(photoSize.validate()) { "Photo dimensions must be positive and finite" }
+        require(listOf(marginLeftMm, marginRightMm, marginTopMm, marginBottomMm,
+            gapHorizontalMm, gapVerticalMm).all { it.isFinite() && it >= 0 })
+        if (quantityMode == LayoutPreset.QuantityMode.SPECIFIC_QUANTITY) {
+            require(specificQuantity in 1..`in`.murad.a4photosheet.sheet.SheetGeometry.MAX_COPIES)
+        }
+    }
+
     fun toPreset(name: String): LayoutPreset = LayoutPreset(
         name = name,
         photoWidthMm = photoSize.widthMm,

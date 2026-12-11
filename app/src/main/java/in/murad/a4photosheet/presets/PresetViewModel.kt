@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -18,6 +19,8 @@ class PresetViewModel(application: Application) : AndroidViewModel(application) 
 
     private val _presets = MutableLiveData<List<LayoutPreset>>()
     val presets: LiveData<List<LayoutPreset>> = _presets
+
+    fun consumeEvent() { _event.value = null }
 
     private val _event = MutableLiveData<PresetEvent>()
     val event: LiveData<PresetEvent> = _event

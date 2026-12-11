@@ -1,5 +1,6 @@
 package `in`.murad.a4photosheet.ui.sheet
 
+import android.content.Intent
 import android.app.Application
 import android.graphics.Bitmap
 import android.net.Uri
@@ -34,7 +35,7 @@ sealed interface SheetPreviewState {
  * Events from the preview screen.
  */
 sealed class SheetPreviewEvent {
-    data class NavigateBack() : SheetPreviewEvent()
+    class NavigateBack : SheetPreviewEvent()
     data class ShowToast(val message: String) : SheetPreviewEvent()
 }
 
@@ -46,6 +47,8 @@ class SheetPreviewViewModel(
 
     private val _state = MutableLiveData<SheetPreviewState>()
     val state: LiveData<SheetPreviewState> = _state
+
+    fun consumeEvent() { _event.value = null }
 
     private val _event = MutableLiveData<SheetPreviewEvent>()
     val event: LiveData<SheetPreviewEvent> = _event

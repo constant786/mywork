@@ -5,8 +5,10 @@ import android.graphics.Color
 import `in`.murad.a4photosheet.presets.BackgroundColor
 import kotlinx.coroutines.runBlocking
 import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
+@org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
+@org.robolectric.annotation.Config(sdk = [28])
 class PortraitProcessorTest {
 
     @Test
@@ -14,7 +16,7 @@ class PortraitProcessorTest {
         val processor = createTestProcessor()
 
         val foreground = createBitmap(10, 10, Color.RED)
-        val mask = createBitmap(10, 10, 0xFFFFFFFF)
+        val mask = createBitmap(10, 10, 0xFFFFFFFF.toInt())
         val background = BackgroundColor.WHITE.color
 
         val result = processor.composite(foreground, mask, background)
@@ -56,7 +58,7 @@ class PortraitProcessorTest {
         val processor = createTestProcessor()
 
         val foreground = createBitmap(10, 10, Color.RED)
-        val mask = createBitmap(10, 10, 0x80FFFFFF)
+        val mask = createBitmap(10, 10, 0x80FFFFFF.toInt())
         val background = BackgroundColor.WHITE.color
 
         val result = processor.composite(foreground, mask, background)
@@ -85,9 +87,9 @@ class PortraitProcessorTest {
         val result2 = processor.composite(source, mask, BackgroundColor.WHITE.color)
         val result3 = processor.composite(source, mask, BackgroundColor.LIGHT_GREY.color)
 
-        assertThat(result1.getPixel(50, 50)).isNotEqualTo(result2.getPixel(50, 50))
-        assertThat(result2.getPixel(50, 50)).isNotEqualTo(result3.getPixel(50, 50))
-        assertThat(result1.getPixel(50, 50)).isNotEqualTo(result3.getPixel(50, 50))
+        assertThat(result1.getPixel(0, 0)).isNotEqualTo(result2.getPixel(0, 0))
+        assertThat(result2.getPixel(0, 0)).isNotEqualTo(result3.getPixel(0, 0))
+        assertThat(result1.getPixel(0, 0)).isNotEqualTo(result3.getPixel(0, 0))
 
         source.recycle()
         mask.recycle()
@@ -122,43 +124,7 @@ class PortraitProcessorTest {
     }
 
     private fun createTestProcessor(): PortraitProcessor {
-        return object : PortraitProcessor(null!!, null!!) {
-            override fun composite(foreground: Bitmap, mask: Bitmap, backgroundColor: Int): Bitmap {
-                val result = Bitmap.createBitmap(foreground.width, foreground.height, Bitmap.Config.ARGB_8888)
-                val fgPixels = IntArray(foreground.width * foreground.height)
-                val maskPixels = IntArray(mask.width * mask.height)
-                val outPixels = IntArray(result.width * result.height)
-
-                foreground.getPixels(fgPixels, 0, foreground.width, 0, 0, foreground.width, foreground.height)
-                mask.getPixels(maskPixels, 0, mask.width, 0, 0, mask.width, mask.height)
-
-                val bgR = (backgroundColor shr 16) and 0xFF
-                val bgG = (backgroundColor shr 8) and 0xFF
-                val bgB = backgroundColor and 0xFF
-
-                for (i in fgPixels.indices) {
-                    val fg = fgPixels[i]
-                    val alpha = (maskPixels[i] shr 24) and 0xFF
-                    if (alpha == 255) {
-                        outPixels[i] = fg
-                    } else if (alpha == 0) {
-                        outPixels[i] = 0xFF000000 or (bgR shl 16) or (bgG shl 8) or bgB
-                    } else {
-                        val fgR = (fg shr 16) and 0xFF
-                        val fgG = (fg shr 8) and 0xFF
-                        val fgB = fg and 0xFF
-                        val invAlpha = 255 - alpha
-                        val r = (fgR * alpha + bgR * invAlpha) / 255
-                        val g = (fgG * alpha + bgG * invAlpha) / 255
-                        val b = (fgB * alpha + bgB * invAlpha) / 255
-                        outPixels[i] = 0xFF000000 or (r shl 16) or (g shl 8) or b
-                    }
-                }
-
-                result.setPixels(outPixels, 0, result.width, 0, 0, result.width, result.height)
-                return result
-            }
-        }
+        return PortraitProcessor(org.robolectric.RuntimeEnvironment.getApplication(), FakePortraitSegmenter())
     }
 
     private fun createBitmap(width: Int, height: Int, color: Int): Bitmap {

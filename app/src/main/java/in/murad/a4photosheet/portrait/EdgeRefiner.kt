@@ -85,7 +85,7 @@ class EdgeRefiner {
         }
 
         val restorePaint = Paint().apply {
-            color = 0xFFFFFFFF
+            color = 0xFFFFFFFF.toInt()
             isAntiAlias = true
         }
 

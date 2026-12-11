@@ -4,7 +4,8 @@ import `in`.murad.a4photosheet.presets.LayoutPreset
 import `in`.murad.a4photosheet.presets.PhotoSize
 import `in`.murad.a4photosheet.presets.SheetLayout
 import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.Test
+import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.junit.Test
 
 class SheetGeometryTest {
 
@@ -12,7 +13,7 @@ class SheetGeometryTest {
     fun `Portrait A4 5mm margins 2mm gaps 35x45mm yields 5x6 = 30 copies`() {
         val layout = SheetLayout(
             photoSize = PhotoSize.SIZE_35x45,
-            paperOrientation = LayoutPreset.PaperOrientation.PORTRAIT,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT,
             marginLeftMm = 5.0,
             marginRightMm = 5.0,
             marginTopMm = 5.0,
@@ -35,7 +36,7 @@ class SheetGeometryTest {
     fun `31 copies produces 30 + 1 pages`() {
         val layout = SheetLayout(
             photoSize = PhotoSize.SIZE_35x45,
-            paperOrientation = LayoutPreset.PaperOrientation.PORTRAIT,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT,
             marginLeftMm = 5.0,
             marginRightMm = 5.0,
             marginTopMm = 5.0,
@@ -67,7 +68,7 @@ class SheetGeometryTest {
         // Photo exactly fits usable width
         val layout = SheetLayout(
             photoSize = PhotoSize(100.0, 50.0, "100x50"),
-            paperOrientation = LayoutPreset.PaperOrientation.PORTRAIT,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT,
             marginLeftMm = 5.0,
             marginRightMm = 5.0,
             marginTopMm = 5.0,
@@ -86,7 +87,7 @@ class SheetGeometryTest {
     fun `asymmetric margins`() {
         val layout = SheetLayout(
             photoSize = PhotoSize.SIZE_35x45,
-            paperOrientation = LayoutPreset.PaperOrientation.PORTRAIT,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT,
             marginLeftMm = 10.0,
             marginRightMm = 5.0,
             marginTopMm = 8.0,
@@ -109,7 +110,7 @@ class SheetGeometryTest {
     fun `landscape orientation`() {
         val layout = SheetLayout(
             photoSize = PhotoSize.SIZE_35x45,
-            paperOrientation = LayoutPreset.PaperOrientation.LANDSCAPE,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.LANDSCAPE,
             marginLeftMm = 5.0,
             marginRightMm = 5.0,
             marginTopMm = 5.0,
@@ -134,7 +135,7 @@ class SheetGeometryTest {
     fun `zero gaps`() {
         val layout = SheetLayout(
             photoSize = PhotoSize.SIZE_35x45,
-            paperOrientation = LayoutPreset.PaperOrientation.PORTRAIT,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT,
             marginLeftMm = 5.0,
             marginRightMm = 5.0,
             marginTopMm = 5.0,
@@ -156,7 +157,7 @@ class SheetGeometryTest {
     fun `oversized photo rejected`() {
         val layout = SheetLayout(
             photoSize = PhotoSize(300.0, 300.0, "huge"),
-            paperOrientation = LayoutPreset.PaperOrientation.PORTRAIT,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT,
             marginLeftMm = 5.0,
             marginRightMm = 5.0,
             marginTopMm = 5.0,
@@ -261,7 +262,7 @@ class SheetGeometryTest {
     fun `positions use top-left origin inside margins`() {
         val layout = SheetLayout(
             photoSize = PhotoSize.SIZE_35x45,
-            paperOrientation = LayoutPreset.PaperOrientation.PORTRAIT,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT,
             marginLeftMm = 5.0,
             marginRightMm = 5.0,
             marginTopMm = 5.0,

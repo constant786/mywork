@@ -1,5 +1,15 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package `in`.murad.a4photosheet.ui.editor
 
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.filled.*
+import androidx.compose.ui.graphics.graphicsLayer
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.luminance
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -42,24 +52,26 @@ fun BeforeAfterView(beforeBitmap: Bitmap, afterBitmap: Bitmap) {
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .clip(androidx.compose.ui.graphics.RoundedCornerShape(12.dp))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            androidx.compose.ui.graphics.painter.PainterImage(
-                bitmap = afterBitmap.asAndroidBitmap(),
+            androidx.compose.foundation.Image(
+                    contentDescription = null,
+                bitmap = afterBitmap.asImageBitmap(),
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(androidx.compose.ui.graphics.RoundedCornerShape(12.dp))
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
             )
 
             if (showBefore) {
-                androidx.compose.ui.graphics.painter.PainterImage(
-                    bitmap = beforeBitmap.asAndroidBitmap(),
+                androidx.compose.foundation.Image(
+                    contentDescription = null,
+                    bitmap = beforeBitmap.asImageBitmap(),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(androidx.compose.ui.graphics.RoundedCornerShape(12.dp))
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
                         .alpha(0.7f)
                 )
             }
@@ -68,11 +80,8 @@ fun BeforeAfterView(beforeBitmap: Bitmap, afterBitmap: Bitmap) {
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.Transparent)
-            ) {
-                androidx.compose.foundation.gestures.TapGestureDetector(
-                    onTap = { showBefore = !showBefore }
-                )
-            }
+                    .clickable { showBefore = !showBefore }
+            )
 
             Box(
                 modifier = Modifier
@@ -133,11 +142,11 @@ fun ColorSwatch(
         modifier = Modifier
             .size(swatchSize)
             .border(borderWidth, MaterialTheme.colorScheme.primary)
-            .clip(androidx.compose.ui.graphics.RoundedCornerShape(8.dp))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
             .fillMaxWidth(0.3f),
         onClick = onClick,
         colors = androidx.compose.material3.CardDefaults.cardColors(
-            containerColor = color.color
+            containerColor = Color(color.color)
         )
     ) {
         Column(
@@ -149,16 +158,16 @@ fun ColorSwatch(
         ) {
             Text(
                 text = color.label,
-                color = if (androidx.compose.ui.graphics.Color.luminance(color.color) > 0.5) Color.Black else Color.White,
+                color = if (Color(color.color).luminance() > 0.5) Color.Black else Color.White,
                 fontSize = 12.sp,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Medium
             )
 
             if (isSelected) {
                 androidx.compose.material3.Icon(
-                    imageVector = androidx.compose.material.icons.Irons.Default.Check,
+                    imageVector = androidx.compose.material.icons.Icons.Default.Check,
                     contentDescription = stringResource(R.string.selected),
-                    tint = if (androidx.compose.ui.graphics.Color.luminance(color.color) > 0.5) Color.Black else Color.White,
+                    tint = if (Color(color.color).luminance() > 0.5) Color.Black else Color.White,
                     modifier = Modifier.size(16.dp)
                 )
             }

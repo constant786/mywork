@@ -1,5 +1,6 @@
 package `in`.murad.a4photosheet.portrait
 
+import kotlin.math.roundToInt
 import android.content.ContentResolver
 import android.content.Context
 import android.graphics.Bitmap
@@ -227,7 +228,7 @@ class PortraitProcessor(
             if (alpha == 255) {
                 outPixels[i] = fg
             } else if (alpha == 0) {
-                outPixels[i] = 0xFF000000 or (bgR shl 16) or (bgG shl 8) or bgB
+                outPixels[i] = 0xFF000000.toInt() or (bgR shl 16) or (bgG shl 8) or bgB
             } else {
                 val fgR = (fg shr 16) and 0xFF
                 val fgG = (fg shr 8) and 0xFF
@@ -236,7 +237,7 @@ class PortraitProcessor(
                 val r = (fgR * alpha + bgR * invAlpha) / 255
                 val g = (fgG * alpha + bgG * invAlpha) / 255
                 val b = (fgB * alpha + bgB * invAlpha) / 255
-                outPixels[i] = 0xFF000000 or (r shl 16) or (g shl 8) or b
+                outPixels[i] = 0xFF000000.toInt() or (r shl 16) or (g shl 8) or b
             }
         }
 

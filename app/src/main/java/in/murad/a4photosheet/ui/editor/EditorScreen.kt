@@ -1,4 +1,10 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package `in`.murad.a4photosheet.ui.editor
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.filled.*
+import androidx.compose.ui.graphics.graphicsLayer
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
@@ -34,9 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.PorterDuffColorFilter
-import androidx.compose.ui.graphics.PorterDuffMode
-import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
@@ -45,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
-import `in`.murad.a4photosheet.BackgroundColor
 import `in`.murad.a4photosheet.R
 import `in`.murad.a4photosheet.presets.BackgroundColor as PresetBackgroundColor
 import `in`.murad.a4photosheet.presets.LayoutPreset
@@ -75,9 +78,9 @@ fun EditorScreen(
                 )
             )
 
-            when (state) {
-                EditorState.Idle -> IdleScreen(onPickImage = onPickImage)
-                EditorState.Loading -> LoadingScreen(progress = state.progress)
+            when (val state = state) {
+                is EditorState.Idle -> IdleScreen(onPickImage = onPickImage)
+                is EditorState.Loading -> LoadingScreen(progress = state.progress)
                 is EditorState.Ready -> ReadyScreen(
                     state = state,
                     onBackgroundColorChange = { color -> viewModel.changeBackgroundColor(color) },

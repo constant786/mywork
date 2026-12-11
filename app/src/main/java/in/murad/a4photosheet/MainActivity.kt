@@ -1,5 +1,11 @@
 package `in`.murad.a4photosheet
 
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.LaunchedEffect
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -29,7 +35,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var previewViewModel: SheetPreviewViewModel
     private lateinit var presetViewModel: PresetViewModel
 
-    private var currentScreen = Screen.EDITOR
+    private var currentScreen by mutableStateOf(Screen.EDITOR)
 
     private enum class Screen {
         EDITOR, PREVIEW
@@ -39,7 +45,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            A4PhotoSheetTheme {
+            androidx.compose.material3.MaterialTheme {
                 val app = (applicationContext as A4PhotoSheetApplication)
                 val factory = ViewModelFactory(app)
 
@@ -49,15 +55,15 @@ class MainActivity : ComponentActivity() {
 
                 // Observe editor events
                 val editorEvent by editorViewModel.event.observeAsState(null)
-                editorEvent?.let { handleEditorEvent(it) }
+                LaunchedEffect(editorEvent) { editorEvent?.let { handleEditorEvent(it) } }
 
                 // Observe preview events
                 val previewEvent by previewViewModel.event.observeAsState(null)
-                previewEvent?.let { handlePreviewEvent(it) }
+                LaunchedEffect(previewEvent) { previewEvent?.let { handlePreviewEvent(it) } }
 
                 // Observe preset events
                 val presetEvent by presetViewModel.event.observeAsState(null)
-                presetEvent?.let { handlePresetEvent(it) }
+                LaunchedEffect(presetEvent) { presetEvent?.let { handlePresetEvent(it) } }
 
                 when (currentScreen) {
                     Screen.EDITOR -> EditorScreen(
@@ -96,7 +102,7 @@ class MainActivity : ComponentActivity() {
                 // State already shows error with recovery options
             }
         }
-        editorViewModel.event.value = null // Consume
+        editorViewModel.consumeEvent() // Consume
     }
 
     private fun handlePreviewEvent(event: `in`.murad.a4photosheet.ui.sheet.SheetPreviewEvent) {
@@ -108,7 +114,7 @@ class MainActivity : ComponentActivity() {
                 // Show toast
             }
         }
-        previewViewModel.event.value = null // Consume
+        previewViewModel.consumeEvent() // Consume
     }
 
     private fun handlePresetEvent(event: PresetViewModel.PresetEvent) {
@@ -123,7 +129,7 @@ class MainActivity : ComponentActivity() {
                 // Show toast
             }
         }
-        presetViewModel.event.value = null // Consume
+        presetViewModel.consumeEvent() // Consume
     }
 
     private class ViewModelFactory(

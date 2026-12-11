@@ -1,4 +1,10 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package `in`.murad.a4photosheet.ui.sheet
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.filled.*
+import androidx.compose.ui.graphics.graphicsLayer
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
@@ -28,7 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -83,7 +89,7 @@ fun SheetPreviewScreen(
                 )
             )
 
-            when (state) {
+            when (val state = state) {
                 is SheetPreviewState.Ready -> PreviewContent(
                     state = state,
                     onPageChange = { viewModel.setPage(it) },
@@ -238,7 +244,7 @@ fun PagePreview(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(aspectRatio.toFloat())
-            .clip(androidx.compose.ui.graphics.RoundedCornerShape(8.dp))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
             .background(Color.White)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -248,8 +254,9 @@ fun PagePreview(
                 val w = SheetGeometry.mmToPoints(pos.widthMm)
                 val h = SheetGeometry.mmToPoints(pos.heightMm)
 
-                androidx.compose.ui.graphics.painter.PainterImage(
-                    bitmap = tileBitmap.asAndroidBitmap(),
+                androidx.compose.foundation.Image(
+                    contentDescription = null,
+                    bitmap = tileBitmap.asImageBitmap(),
                     contentScale = ContentScale.FillBounds,
                     modifier = Modifier
                         .graphicsLayer {

@@ -1,4 +1,10 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package `in`.murad.a4photosheet.ui.editor
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.filled.*
+import androidx.compose.ui.graphics.graphicsLayer
 
 import android.graphics.Bitmap
 import android.graphics.Matrix
@@ -29,7 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix as ComposeMatrix
-import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -62,12 +68,12 @@ fun CropRotateDialog(
         
         if (srcAspect > aspectRatio) {
             // Source is wider - crop horizontally
-            val cropW = srcH * aspectRatio
+            val cropW = srcH * aspectRatio.toFloat()
             val left = (srcW - cropW) / 2f
             cropRect.set(left / srcW, 0f, (left + cropW) / srcW, 1f)
         } else {
             // Source is taller - crop vertically
-            val cropH = srcW / aspectRatio
+            val cropH = srcW / aspectRatio.toFloat()
             val top = (srcH - cropH) / 2f
             cropRect.set(0f, top / srcH, 1f, (top + cropH) / srcH)
         }
@@ -105,10 +111,11 @@ fun CropRotateDialog(
                         .fillMaxWidth()
                         .aspectRatio(aspectRatio.toFloat())
                         .background(Color.Black)
-                        .clip(androidx.compose.ui.graphics.RoundedCornerShape(8.dp))
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
                 ) {
-                    androidx.compose.ui.graphics.painter.PainterImage(
-                        bitmap = sourceBitmap.asAndroidBitmap(),
+                    androidx.compose.foundation.Image(
+                    contentDescription = null,
+                        bitmap = sourceBitmap.asImageBitmap(),
                         contentScale = ContentScale.FillBounds,
                         modifier = Modifier
                             .fillMaxSize()
@@ -131,7 +138,7 @@ fun CropRotateDialog(
                                 this.translationX = -cropLeft * (300f / cropWidth)
                                 this.translationY = -cropTop * (300f / cropHeight)
                             }
-                            .clip(androidx.compose.ui.graphics.RoundedCornerShape(8.dp))
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
                     )
 
                     // Crop overlay handles
@@ -160,11 +167,11 @@ fun CropRotateDialog(
                             val srcH = sourceBitmap.height.toFloat()
                             val srcAspect = srcW / srcH
                             if (srcAspect > aspectRatio) {
-                                val cropW = srcH * aspectRatio
+                                val cropW = srcH * aspectRatio.toFloat()
                                 val left = (srcW - cropW) / 2f
                                 cropRect.set(left / srcW, 0f, (left + cropW) / srcW, 1f)
                             } else {
-                                val cropH = srcW / aspectRatio
+                                val cropH = srcW / aspectRatio.toFloat()
                                 val top = (srcH - cropH) / 2f
                                 cropRect.set(0f, top / srcH, 1f, (top + cropH) / srcH)
                             }

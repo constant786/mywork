@@ -1,7 +1,7 @@
 package `in`.murad.a4photosheet.presets
 
 import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class PresetsTest {
 
@@ -35,12 +35,12 @@ class PresetsTest {
 
     @Test
     fun `background colors are correct`() {
-        assertThat(BackgroundColor.LIGHT_BLUE.color).isEqualTo(0xFFBFDFFF)
+        assertThat(BackgroundColor.LIGHT_BLUE.color).isEqualTo(0xFFBFDFFF.toInt())
         assertThat(BackgroundColor.LIGHT_BLUE.label).isEqualTo("Light blue")
         assertThat(BackgroundColor.LIGHT_BLUE.id).isEqualTo("light_blue")
 
-        assertThat(BackgroundColor.WHITE.color).isEqualTo(0xFFFFFFFF)
-        assertThat(BackgroundColor.LIGHT_GREY.color).isEqualTo(0xFFE6E6E6)
+        assertThat(BackgroundColor.WHITE.color).isEqualTo(0xFFFFFFFF.toInt())
+        assertThat(BackgroundColor.LIGHT_GREY.color).isEqualTo(0xFFE6E6E6.toInt())
     }
 
     @Test
@@ -50,7 +50,7 @@ class PresetsTest {
         assertThat(preset.name).isEqualTo("Standard 30-photo sheet")
         assertThat(preset.photoWidthMm).isEqualTo(35.0)
         assertThat(preset.photoHeightMm).isEqualTo(45.0)
-        assertThat(preset.paperOrientation).isEqualTo(LayoutPreset.PaperOrientation.PORTRAIT)
+        assertThat(preset.paperOrientation).isEqualTo(`in`.murad.a4photosheet.presets.PaperOrientation.PORTRAIT)
         assertThat(preset.marginLeftMm).isEqualTo(5.0)
         assertThat(preset.marginRightMm).isEqualTo(5.0)
         assertThat(preset.marginTopMm).isEqualTo(5.0)
@@ -66,7 +66,7 @@ class PresetsTest {
     fun `sheet layout converts to and from preset`() {
         val layout = SheetLayout(
             photoSize = PhotoSize.SIZE_25x35,
-            paperOrientation = LayoutPreset.PaperOrientation.LANDSCAPE,
+            paperOrientation = `in`.murad.a4photosheet.presets.PaperOrientation.LANDSCAPE,
             marginLeftMm = 10.0,
             quantityMode = LayoutPreset.QuantityMode.SPECIFIC_QUANTITY,
             specificQuantity = 50
@@ -75,14 +75,14 @@ class PresetsTest {
         val preset = layout.toPreset("Test Preset")
         assertThat(preset.photoWidthMm).isEqualTo(25.0)
         assertThat(preset.photoHeightMm).isEqualTo(35.0)
-        assertThat(preset.paperOrientation).isEqualTo(LayoutPreset.PaperOrientation.LANDSCAPE)
+        assertThat(preset.paperOrientation).isEqualTo(`in`.murad.a4photosheet.presets.PaperOrientation.LANDSCAPE)
         assertThat(preset.marginLeftMm).isEqualTo(10.0)
         assertThat(preset.quantityMode).isEqualTo(LayoutPreset.QuantityMode.SPECIFIC_QUANTITY)
         assertThat(preset.specificQuantity).isEqualTo(50)
 
         val restored = SheetLayout.fromPreset(preset)
         assertThat(restored.photoSize.widthMm).isEqualTo(25.0)
-        assertThat(restored.paperOrientation).isEqualTo(LayoutPreset.PaperOrientation.LANDSCAPE)
+        assertThat(restored.paperOrientation).isEqualTo(`in`.murad.a4photosheet.presets.PaperOrientation.LANDSCAPE)
         assertThat(restored.marginLeftMm).isEqualTo(10.0)
         assertThat(restored.quantityMode).isEqualTo(LayoutPreset.QuantityMode.SPECIFIC_QUANTITY)
         assertThat(restored.specificQuantity).isEqualTo(50)
