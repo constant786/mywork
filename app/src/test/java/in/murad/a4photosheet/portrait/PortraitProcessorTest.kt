@@ -8,7 +8,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.Test
 
 @org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [28])
+@org.robolectric.annotation.Config(sdk = [28], application = android.app.Application::class)
 class PortraitProcessorTest {
 
     @Test

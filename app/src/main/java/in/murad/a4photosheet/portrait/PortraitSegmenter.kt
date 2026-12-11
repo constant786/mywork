@@ -90,7 +90,7 @@ class MlKitPortraitSegmenter private constructor(
         @Suppress("UNUSED_PARAMETER")
         fun create(context: Context): MlKitPortraitSegmenter {
             val options = SelfieSegmenterOptions.Builder()
-                .setMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
+                .setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
                 .build()
             val segmenter = Segmentation.getClient(options)
             return MlKitPortraitSegmenter(segmenter)

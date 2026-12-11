@@ -287,7 +287,7 @@ fun ErrorScreen(
                 text = message,
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.TextAlign.Center
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(24.dp))
             Column(
